@@ -1,0 +1,110 @@
+<!--
+============================================================
+  VisionOps Project
+  File: projects.html
+  
+
+  Purpose:
+  Project gallery page that presents the major concepts, technologies, and future expansion ideas.
+
+  Notes:
+  - This file uses semantic HTML5 elements.
+  - Shared presentation is stored in styles.css.
+  - Shared interactivity is stored in script.js.
+  - Comments are included to explain the structure and purpose
+    of each major area without changing the page behavior.
+============================================================
+-->
+<!-- HTML5 document-type declaration tells the browser to use modern standards mode. -->
+<!DOCTYPE html>
+<!-- Root HTML element. lang="en" identifies the document language for browsers and assistive technology. -->
+<html lang="en">
+<!-- DOCUMENT HEAD: Contains metadata, the browser-tab title, and the link to the shared stylesheet. -->
+<head>
+  <!-- UTF-8 supports standard letters, numbers, punctuation, and many international characters. -->
+  <meta charset="UTF-8">
+  <!-- Viewport metadata allows the responsive CSS to scale correctly on phones and tablets. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- The title appears in the browser tab and helps identify the page. -->
+  <title>Projects | VisionOps</title>
+  <!-- Connects this page to the shared external CSS file. -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<!-- DOCUMENT BODY: Contains all page content that is displayed in the browser window. -->
+<body>
+<!-- SITE HEADER: Shared header shown at the top of every page. -->
+<header class="site-header">
+  <!-- NAVIGATION WRAPPER: Centers the content and places the logo and navigation beside each other. -->
+  <div class="container nav-wrap">
+    <a class="logo" href="index.html">VisionOps</a>
+    <!-- PRIMARY NAVIGATION: Provides links to every major page. The aria-label helps screen-reader users identify this navigation area. -->
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <button id="themeButton" class="theme-button" type="button">Dark Mode</button>
+    </nav>
+  </div>
+</header>
+
+<!-- MAIN CONTENT: Uses the reusable section class to add consistent spacing around this page. -->
+<main class="section">
+  <div class="container">
+    <!-- SECTION HEADING: Introduces the content that follows. -->
+    <div class="section-heading">
+      <h1>Projects and Features</h1>
+      <p class="muted">A gallery of concepts connected to software engineering, telemetry, and computer vision.</p>
+    </div>
+
+    <!-- PROJECT GALLERY: Uses semantic figure and figcaption elements with descriptive image alternative text. -->
+    <div class="gallery">
+      <!-- FIGURE: Combines a meaningful image with its explanatory caption. -->
+      <figure>
+        <img src="images/dashboard.svg" alt="Illustrated dashboard with line charts, metric cards, and status panels" width="600" height="400">
+        <figcaption>Interactive telemetry dashboard with live browser updates.</figcaption>
+      </figure>
+      <!-- FIGURE: Combines a meaningful image with its explanatory caption. -->
+      <figure>
+        <img src="images/camera.svg" alt="Illustrated smart camera sending visual data to an artificial intelligence processor" width="600" height="400">
+        <figcaption>Computer vision camera and edge-processing concept.</figcaption>
+      </figure>
+      <!-- FIGURE: Combines a meaningful image with its explanatory caption. -->
+      <figure>
+        <img src="images/cloud.svg" alt="Illustrated cloud platform receiving data from several connected devices" width="600" height="400">
+        <figcaption>Cloud-connected device monitoring architecture.</figcaption>
+      </figure>
+    </div>
+
+    <div class="grid-2" style="margin-top: 28px;">
+      <!-- INFORMATION CARD: Groups one focused topic using a semantic article element. -->
+      <article class="card">
+        <h2>Course Features Included</h2>
+        <ul>
+          <li>Semantic HTML5 structure</li>
+          <li>Navigation links and multiple pages</li>
+          <li>Responsive CSS Grid and Flexbox</li>
+          <li>Accessible image alt text and captions</li>
+          <li>Tables, forms, buttons, and JavaScript events</li>
+        </ul>
+      </article>
+      <!-- INFORMATION CARD: Groups one focused topic using a semantic article element. -->
+      <article class="card">
+        <h2>Future Expansion</h2>
+        <p>The simulated values could later be replaced with real data from a C# SignalR application, Raspberry Pi camera, database, or cloud service.</p>
+      </article>
+    </div>
+  </div>
+</main>
+<!-- SITE FOOTER: Shared footer containing the student name, course, and a year inserted by JavaScript. -->
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; <span id="year"></span> Dominique McClaney | ITEC 2130 Semester Project</p>
+  </div>
+</footer>
+<!-- EXTERNAL JAVASCRIPT: Loaded after the page content so the script can safely locate and update HTML elements. -->
+<script src="script.js"></script>
+
+</body>
+</html>

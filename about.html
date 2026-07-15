@@ -1,0 +1,83 @@
+<!--
+============================================================
+  VisionOps  Project
+  File: about.html
+  
+
+  Purpose:
+  About page that explains the project background, student goals, and technologies used.
+
+  Notes:
+  - This file uses semantic HTML5 elements.
+  - Shared presentation is stored in styles.css.
+  - Shared interactivity is stored in script.js.
+  - Comments are included to explain the structure and purpose
+    of each major area without changing the page behavior.
+============================================================
+-->
+<!-- HTML5 document-type declaration tells the browser to use modern standards mode. -->
+<!DOCTYPE html>
+<!-- Root HTML element. lang="en" identifies the document language for browsers and assistive technology. -->
+<html lang="en">
+<!-- DOCUMENT HEAD: Contains metadata, the browser-tab title, and the link to the shared stylesheet. -->
+<head>
+  <!-- UTF-8 supports standard letters, numbers, punctuation, and many international characters. -->
+  <meta charset="UTF-8">
+  <!-- Viewport metadata allows the responsive CSS to scale correctly on phones and tablets. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- The title appears in the browser tab and helps identify the page. -->
+  <title>About | VisionOps</title>
+  <!-- Connects this page to the shared external CSS file. -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<!-- DOCUMENT BODY: Contains all page content that is displayed in the browser window. -->
+<body>
+<!-- SITE HEADER: Shared header shown at the top of every page. -->
+<header class="site-header">
+  <!-- NAVIGATION WRAPPER: Centers the content and places the logo and navigation beside each other. -->
+  <div class="container nav-wrap">
+    <a class="logo" href="index.html">VisionOps</a>
+    <!-- PRIMARY NAVIGATION: Provides links to every major page. The aria-label helps screen-reader users identify this navigation area. -->
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <button id="themeButton" class="theme-button" type="button">Dark Mode</button>
+    </nav>
+  </div>
+</header>
+
+<!-- MAIN CONTENT: Uses the reusable section class to add consistent spacing around this page. -->
+<main class="section">
+  <div class="container">
+    <!-- TWO-COLUMN GRID: Displays two related content areas side by side on larger screens. -->
+    <div class="grid-2">
+      <section class="card">
+        <h1>About VisionOps</h1>
+        <p>VisionOps is a semester project created by Dominique McClaney for ITEC 2130 Web Technologies. It presents a beginner-friendly version of an AI telemetry and monitoring dashboard.</p>
+        <p>The site reflects my interests in software engineering, artificial intelligence, computer vision, cloud applications, and creating technology that can improve safety and decision-making.</p>
+      </section>
+      <aside class="card">
+        <h2>Technologies Used</h2>
+        <dl>
+          <dt><strong>HTML5</strong></dt><dd>Structure, forms, tables, navigation, figures, and accessibility.</dd>
+          <dt><strong>CSS3</strong></dt><dd>Layout, responsive design, colors, spacing, borders, and visual effects.</dd>
+          <dt><strong>JavaScript</strong></dt><dd>Events, DOM updates, filtering, validation, timers, and theme switching.</dd>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</main>
+<!-- SITE FOOTER: Shared footer containing the student name, course, and a year inserted by JavaScript. -->
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; <span id="year"></span> Dominique McClaney | ITEC 2130 Semester Project</p>
+  </div>
+</footer>
+<!-- EXTERNAL JAVASCRIPT: Loaded after the page content so the script can safely locate and update HTML elements. -->
+<script src="script.js"></script>
+
+</body>
+</html>

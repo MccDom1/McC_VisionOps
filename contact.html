@@ -1,0 +1,128 @@
+<!--
+============================================================
+  VisionOps  Project
+  File: contact.html
+  
+
+  Purpose:
+  Contact and feedback page containing an accessible, validated HTML form.
+
+  Notes:
+  - This file uses semantic HTML5 elements.
+  - Shared presentation is stored in styles.css.
+  - Shared interactivity is stored in script.js.
+  - Comments are included to explain the structure and purpose
+    of each major area without changing the page behavior.
+============================================================
+-->
+<!-- HTML5 document-type declaration tells the browser to use modern standards mode. -->
+<!DOCTYPE html>
+<!-- Root HTML element. lang="en" identifies the document language for browsers and assistive technology. -->
+<html lang="en">
+<!-- DOCUMENT HEAD: Contains metadata, the browser-tab title, and the link to the shared stylesheet. -->
+<head>
+  <!-- UTF-8 supports standard letters, numbers, punctuation, and many international characters. -->
+  <meta charset="UTF-8">
+  <!-- Viewport metadata allows the responsive CSS to scale correctly on phones and tablets. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- The title appears in the browser tab and helps identify the page. -->
+  <title>Contact | VisionOps</title>
+  <!-- Connects this page to the shared external CSS file. -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<!-- DOCUMENT BODY: Contains all page content that is displayed in the browser window. -->
+<body>
+<!-- SITE HEADER: Shared header shown at the top of every page. -->
+<header class="site-header">
+  <!-- NAVIGATION WRAPPER: Centers the content and places the logo and navigation beside each other. -->
+  <div class="container nav-wrap">
+    <a class="logo" href="index.html">VisionOps</a>
+    <!-- PRIMARY NAVIGATION: Provides links to every major page. The aria-label helps screen-reader users identify this navigation area. -->
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <button id="themeButton" class="theme-button" type="button">Dark Mode</button>
+    </nav>
+  </div>
+</header>
+
+<!-- MAIN CONTENT: Uses the reusable section class to add consistent spacing around this page. -->
+<main class="section">
+  <div class="container">
+    <!-- TWO-COLUMN GRID: Displays two related content areas side by side on larger screens. -->
+    <div class="grid-2">
+      <section class="card">
+        <h1>Contact VisionOps</h1>
+        <p>Use this form to send feedback about the website or suggest a future feature.</p>
+
+        <!-- CONTACT FORM: Collects user feedback. JavaScript validates it and displays a confirmation without sending data to a server. -->
+        <form id="contactForm" action="#" method="post">
+          <!-- FORM GROUP: Keeps one label and its related control together for clear structure. -->
+          <div class="form-group">
+            <!-- The label for value matches the control id, improving accessibility and click behavior. -->
+            <label for="name">Name</label>
+            <!-- Form control: attributes such as required, type, and minlength support browser validation. -->
+            <input id="name" name="name" type="text" placeholder="Enter your full name" required>
+          </div>
+
+          <!-- FORM GROUP: Keeps one label and its related control together for clear structure. -->
+          <div class="form-group">
+            <!-- The label for value matches the control id, improving accessibility and click behavior. -->
+            <label for="email">Email address</label>
+            <!-- Form control: attributes such as required, type, and minlength support browser validation. -->
+            <input id="email" name="email" type="email" placeholder="name@example.com" required>
+          </div>
+
+          <!-- FORM GROUP: Keeps one label and its related control together for clear structure. -->
+          <div class="form-group">
+            <!-- The label for value matches the control id, improving accessibility and click behavior. -->
+            <label for="topic">Topic</label>
+            <!-- Form control: attributes such as required, type, and minlength support browser validation. -->
+            <select id="topic" name="topic" required>
+              <option value="">Choose a topic</option>
+              <option>Website Feedback</option>
+              <option>Feature Request</option>
+              <option>Project Question</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <!-- FORM GROUP: Keeps one label and its related control together for clear structure. -->
+          <div class="form-group">
+            <!-- The label for value matches the control id, improving accessibility and click behavior. -->
+            <label for="message">Message</label>
+            <!-- Form control: attributes such as required, type, and minlength support browser validation. -->
+            <textarea id="message" name="message" minlength="20" placeholder="Write at least 20 characters" required></textarea>
+          </div>
+
+          <button class="button" type="submit">Submit Feedback</button>
+        </form>
+
+        <!-- FORM STATUS MESSAGE: Starts hidden and is revealed by JavaScript after successful validation. role="status" announces the update to assistive technology. -->
+        <p id="formMessage" class="notice hidden" role="status"></p>
+      </section>
+
+      <aside class="card">
+        <h2>Project Contact</h2>
+        <p><strong>Student:</strong> Dominique McClaney</p>
+        <p><strong>Course:</strong> ITEC 2130 Web Technologies</p>
+        <p><strong>Website:</strong> dmcclaney.domains.ggc.edu</p>
+        <p class="muted">This demonstration form does not send data to a server. It validates and displays a confirmation message in the browser.</p>
+      </aside>
+    </div>
+  </div>
+</main>
+<!-- SITE FOOTER: Shared footer containing the student name, course, and a year inserted by JavaScript. -->
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; <span id="year"></span> Dominique McClaney | ITEC 2130 Semester Project</p>
+  </div>
+</footer>
+<!-- EXTERNAL JAVASCRIPT: Loaded after the page content so the script can safely locate and update HTML elements. -->
+<script src="script.js"></script>
+
+</body>
+</html>

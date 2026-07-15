@@ -1,0 +1,119 @@
+<!--
+============================================================
+  VisionOps  Project
+  File: dashboard.html
+  
+
+  Purpose:
+  Interactive dashboard page that displays simulated telemetry metrics and filterable system events.
+
+  Notes:
+  - This file uses semantic HTML5 elements.
+  - Shared presentation is stored in styles.css.
+  - Shared interactivity is stored in script.js.
+  - Comments are included to explain the structure and purpose
+    of each major area without changing the page behavior.
+============================================================
+-->
+<!-- HTML5 document-type declaration tells the browser to use modern standards mode. -->
+<!DOCTYPE html>
+<!-- Root HTML element. lang="en" identifies the document language for browsers and assistive technology. -->
+<html lang="en">
+<!-- DOCUMENT HEAD: Contains metadata, the browser-tab title, and the link to the shared stylesheet. -->
+<head>
+  <!-- UTF-8 supports standard letters, numbers, punctuation, and many international characters. -->
+  <meta charset="UTF-8">
+  <!-- Viewport metadata allows the responsive CSS to scale correctly on phones and tablets. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- The title appears in the browser tab and helps identify the page. -->
+  <title>Dashboard | VisionOps</title>
+  <!-- Connects this page to the shared external CSS file. -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<!-- DOCUMENT BODY: Contains all page content that is displayed in the browser window. -->
+<body>
+<!-- SITE HEADER: Shared header shown at the top of every page. -->
+<header class="site-header">
+  <!-- NAVIGATION WRAPPER: Centers the content and places the logo and navigation beside each other. -->
+  <div class="container nav-wrap">
+    <a class="logo" href="index.html">VisionOps</a>
+    <!-- PRIMARY NAVIGATION: Provides links to every major page. The aria-label helps screen-reader users identify this navigation area. -->
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <button id="themeButton" class="theme-button" type="button">Dark Mode</button>
+    </nav>
+  </div>
+</header>
+
+<!-- MAIN CONTENT: Uses the reusable section class to add consistent spacing around this page. -->
+<main class="section">
+  <div class="container">
+    <!-- SECTION HEADING: Introduces the content that follows. -->
+    <div class="section-heading">
+      <h1>Live Telemetry Dashboard</h1>
+      <p class="muted">The values below are simulated in the browser for demonstration.</p>
+    </div>
+
+    <!-- METRICS GRID: Contains the four live telemetry values updated by JavaScript. -->
+    <section class="dashboard-grid" aria-label="System metrics">
+      <!-- METRIC CARD: The heading has an id so JavaScript can update its visible value. -->
+      <article class="metric-card"><h2 id="packetCount">12,480</h2><p>Packets Processed</p></article>
+      <!-- METRIC CARD: The heading has an id so JavaScript can update its visible value. -->
+      <article class="metric-card"><h2 id="activeDevices">7</h2><p>Active Devices</p></article>
+      <!-- METRIC CARD: The heading has an id so JavaScript can update its visible value. -->
+      <article class="metric-card"><h2 id="modelConfidence">94.3%</h2><p>Model Confidence</p></article>
+      <!-- METRIC CARD: The heading has an id so JavaScript can update its visible value. -->
+      <article class="metric-card"><h2 id="uptime">0 sec</h2><p>Session Uptime</p></article>
+    </section>
+
+    <!-- EVENT PANEL: Contains the severity filter and the telemetry events table. -->
+    <section class="panel" style="margin-top: 28px;">
+      <!-- FILTER CONTROLS: Holds the label and drop-down menu used to filter event rows. -->
+      <div class="control-row">
+        <div>
+          <!-- The label for value matches the control id, improving accessibility and click behavior. -->
+          <label for="severityFilter">Filter event severity</label>
+          <!-- Form control: attributes such as required, type, and minlength support browser validation. -->
+          <select id="severityFilter">
+            <option value="all">All events</option>
+            <option value="good">Normal</option>
+            <option value="warn">Warning</option>
+            <option value="alert">Alert</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <!-- TELEMETRY TABLE: Displays simulated events. Each body row includes a data-severity value used by JavaScript filtering. -->
+        <table id="eventTable" class="telemetry-table">
+          <caption class="muted">Recent simulated system events</caption>
+          <thead>
+            <tr><th>Time</th><th>Source</th><th>Event</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr data-severity="good"><td>08:12</td><td>Camera 01</td><td>Frame received</td><td><span class="badge good">Normal</span></td></tr>
+            <tr data-severity="warn"><td>08:13</td><td>Edge Node</td><td>Latency above target</td><td><span class="badge warn">Warning</span></td></tr>
+            <tr data-severity="good"><td>08:14</td><td>AI Model</td><td>Object confidence 96%</td><td><span class="badge good">Normal</span></td></tr>
+            <tr data-severity="alert"><td>08:15</td><td>Camera 03</td><td>Connection interrupted</td><td><span class="badge alert">Alert</span></td></tr>
+            <tr data-severity="good"><td>08:16</td><td>Camera 03</td><td>Connection restored</td><td><span class="badge good">Normal</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+<!-- SITE FOOTER: Shared footer containing the student name, course, and a year inserted by JavaScript. -->
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; <span id="year"></span> Dominique McClaney | ITEC 2130 Semester Project</p>
+  </div>
+</footer>
+<!-- EXTERNAL JAVASCRIPT: Loaded after the page content so the script can safely locate and update HTML elements. -->
+<script src="script.js"></script>
+
+</body>
+</html>

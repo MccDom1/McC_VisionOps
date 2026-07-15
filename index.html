@@ -1,0 +1,117 @@
+<!--
+============================================================
+  VisionOps Project
+  File: index.html
+  
+
+  Purpose:
+  Main landing page that introduces the VisionOps project and summarizes the skills demonstrated.
+
+  Notes:
+  - This file uses semantic HTML5 elements.
+  - Shared presentation is stored in styles.css.
+  - Shared interactivity is stored in script.js.
+  - Comments are included to explain the structure and purpose
+    of each major area without changing the page behavior.
+============================================================
+-->
+<!-- HTML5 document-type declaration tells the browser to use modern standards mode. -->
+<!DOCTYPE html>
+<!-- Root HTML element. lang="en" identifies the document language for browsers and assistive technology. -->
+<html lang="en">
+<!-- DOCUMENT HEAD: Contains metadata, the browser-tab title, and the link to the shared stylesheet. -->
+<head>
+  <!-- UTF-8 supports standard letters, numbers, punctuation, and many international characters. -->
+  <meta charset="UTF-8">
+  <!-- Viewport metadata allows the responsive CSS to scale correctly on phones and tablets. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- The title appears in the browser tab and helps identify the page. -->
+  <title>VisionOps | AI Telemetry Dashboard</title>
+  <!-- Connects this page to the shared external CSS file. -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<!-- DOCUMENT BODY: Contains all page content that is displayed in the browser window. -->
+<body>
+<!-- SITE HEADER: Shared header shown at the top of every page. -->
+<header class="site-header">
+  <!-- NAVIGATION WRAPPER: Centers the content and places the logo and navigation beside each other. -->
+  <div class="container nav-wrap">
+    <a class="logo" href="index.html">VisionOps</a>
+    <!-- PRIMARY NAVIGATION: Provides links to every major page. The aria-label helps screen-reader users identify this navigation area. -->
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <button id="themeButton" class="theme-button" type="button">Dark Mode</button>
+    </nav>
+  </div>
+</header>
+
+<!-- MAIN CONTENT: Holds the unique primary content for this page. -->
+<main>
+  <!-- HERO SECTION: Introduces VisionOps and gives visitors the main calls to action. -->
+  <section class="hero">
+    <!-- HERO GRID: Creates a two-column layout for the introduction and system preview card. -->
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">AI Monitoring Made Understandable</p>
+        <h1>VisionOps</h1>
+        <p>A student-built telemetry website that presents simulated device activity, AI confidence scores, alerts, and project information in a clear web interface.</p>
+        <!-- CALL-TO-ACTION BUTTONS: Links visitors to the dashboard and projects pages. -->
+        <div class="button-row">
+          <a class="button" href="dashboard.html">Open Dashboard</a>
+          <a class="button secondary" href="projects.html">View Projects</a>
+        </div>
+      </div>
+      <!-- SYSTEM PREVIEW: Supplementary content that summarizes the simulated AI model status. -->
+      <aside class="hero-card" aria-label="System preview">
+        <h2><span class="status-dot"></span>System Online</h2>
+        <p class="metric">94.3%</p>
+        <p>Current simulated model confidence</p>
+        <p class="muted">This project uses HTML5, CSS, and beginner JavaScript only.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CONTENT SECTION: Groups related page content and applies standard vertical spacing. -->
+  <section class="section">
+    <div class="container">
+      <!-- SECTION HEADING: Introduces the content that follows. -->
+      <div class="section-heading">
+        <h2>What the website demonstrates</h2>
+        <p class="muted">The project combines the main skills learned in Web Technologies into one complete, responsive website.</p>
+      </div>
+      <!-- THREE-COLUMN GRID: Displays three related cards across larger screens. -->
+      <div class="grid-3">
+        <!-- INFORMATION CARD: Groups one focused topic using a semantic article element. -->
+        <article class="card">
+          <h3>Semantic HTML</h3>
+          <p>Clear headings, navigation, sections, figures, tables, forms, labels, and accessible content.</p>
+        </article>
+        <!-- INFORMATION CARD: Groups one focused topic using a semantic article element. -->
+        <article class="card">
+          <h3>Responsive CSS</h3>
+          <p>Grid and Flexbox layouts, reusable classes, mobile adjustments, hover states, and a consistent color system.</p>
+        </article>
+        <!-- INFORMATION CARD: Groups one focused topic using a semantic article element. -->
+        <article class="card">
+          <h3>Interactive JavaScript</h3>
+          <p>Live simulated metrics, filtering, form validation, a theme switcher, and dynamic text updates.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<!-- SITE FOOTER: Shared footer containing the student name, course, and a year inserted by JavaScript. -->
+<footer class="site-footer">
+  <div class="container">
+    <p>&copy; <span id="year"></span> Dominique McClaney | ITEC 2130 Semester Project</p>
+  </div>
+</footer>
+<!-- EXTERNAL JAVASCRIPT: Loaded after the page content so the script can safely locate and update HTML elements. -->
+<script src="script.js"></script>
+
+</body>
+</html>

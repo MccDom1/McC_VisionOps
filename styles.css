@@ -1,0 +1,465 @@
+/*
+============================================================
+  VisionOps  Project -  Stylesheet
+  File: styles.css
+  
+
+  Purpose:
+  This stylesheet controls the visual presentation for every
+  HTML page in the project. It defines colors, typography,
+  spacing, reusable cards, navigation, forms, tables, grids,
+  dark mode, and responsive layouts.
+
+  CSS rule reminder:
+  selector {
+      property: value;
+  }
+
+  Media queries near the end adjust the layout for smaller
+  screens. Comments describe every selector group while leaving
+  all existing declarations and functionality unchanged.
+============================================================
+*/
+
+/* GLOBAL COLOR VARIABLES: Defines reusable custom properties for the default light theme. */
+:root {
+    --navy: #0b1f3a;
+    --blue: #1769aa;
+    --light-blue: #eaf4fb;
+    --green: #2e8b57;
+    --red: #b23a48;
+    --gold: #d4a72c;
+    --text: #1f2933;
+    --muted: #5f6b76;
+    --surface: #ffffff;
+    --page: #f4f7fa;
+    --border: #d9e2ec;
+}
+
+/* UNIVERSAL SELECTOR: Makes width and height calculations include padding and borders. */
+* {
+    box-sizing: border-box;
+}
+
+/* ROOT DOCUMENT: Enables smooth movement when navigating to an anchor on the same page. */
+html {
+    scroll-behavior: smooth;
+}
+
+/* PAGE DEFAULTS: Removes browser margin and establishes the global font, colors, background, and line spacing. */
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: var(--page);
+    line-height: 1.6;
+}
+
+/* DARK THEME OVERRIDES: Replaces selected color variables when JavaScript adds the dark class to the body. */
+body.dark {
+    --text: #edf2f7;
+    --muted: #b8c4d1;
+    --surface: #16263c;
+    --page: #0d1726;
+    --border: #31445e;
+    --light-blue: #1d3552;
+}
+
+/* RESPONSIVE IMAGES: Prevents images from exceeding their container and removes inline baseline spacing. */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* DEFAULT LINKS: Applies the project accent color to ordinary hyperlinks. */
+a {
+    color: var(--blue);
+}
+
+/* CONTENT CONTAINER: Centers page content and limits its maximum width while keeping mobile side space. */
+.container {
+    width: min(1100px, 92%);
+    margin: 0 auto;
+}
+
+/* STICKY SITE HEADER: Keeps the navigation visible at the top and adds contrast and depth. */
+.site-header {
+    background: var(--navy);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* NAVIGATION LAYOUT: Uses Flexbox to position the logo and navigation controls. */
+.nav-wrap {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+/* BRAND LINK: Styles the VisionOps wordmark as a prominent white link. */
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+/* NAVIGATION GROUP: Uses Flexbox and wrapping so links remain usable at narrower widths. */
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* NAVIGATION LINKS: Removes underlines by default and emphasizes link text. */
+.site-nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* NAVIGATION INTERACTION: Restores an underline for mouse hover and keyboard focus feedback. */
+.site-nav a:hover,
+.site-nav a:focus {
+    text-decoration: underline;
+}
+
+/* THEME BUTTON: Styles the button used by JavaScript to switch between light and dark modes. */
+.theme-button {
+    border: 1px solid white;
+    color: white;
+    background: transparent;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* HERO AREA: Creates the large gradient introduction area on the home page. */
+.hero {
+    background: linear-gradient(135deg, var(--navy), #124c7b);
+    color: white;
+    padding: 90px 0;
+}
+
+/* HERO GRID: Creates two proportional columns for text and the preview card. */
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 40px;
+    align-items: center;
+}
+
+/* EYEBROW TEXT: Creates the small uppercase introductory label above the main heading. */
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #a8d7f5;
+}
+
+/* HERO HEADING: Uses a responsive font size that grows within safe minimum and maximum limits. */
+.hero h1 {
+    font-size: clamp(2.3rem, 6vw, 4.5rem);
+    line-height: 1.05;
+    margin: 8px 0 18px;
+}
+
+/* SHARED SURFACES: Gives several reusable components the same card appearance. */
+.hero-card,
+.card,
+.panel {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 10px 28px rgba(10, 40, 70, 0.12);
+}
+
+/* HERO CARD OVERRIDE: Keeps preview-card text dark against its light surface. */
+.hero-card {
+    color: #132238;
+}
+
+/* STATUS INDICATOR: Creates the small green circular online indicator. */
+.status-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background: #35c46a;
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+/* BUTTON GROUP: Arranges call-to-action links with Flexbox and allows wrapping. */
+.button-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
+
+/* PRIMARY BUTTON: Converts links or buttons into consistent filled controls. */
+.button {
+    display: inline-block;
+    text-decoration: none;
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 18px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--blue);
+    color: white;
+}
+
+/* SECONDARY BUTTON: Provides an alternate light button style. */
+.button.secondary {
+    background: white;
+    color: var(--navy);
+}
+
+/* OUTLINE BUTTON: Provides a transparent button variation with an accent border. */
+.button.outline {
+    background: transparent;
+    color: var(--blue);
+    border: 2px solid var(--blue);
+}
+
+/* STANDARD SECTION SPACING: Adds consistent vertical breathing room around page sections. */
+.section {
+    padding: 64px 0;
+}
+
+/* SECTION HEADINGS: Ensures headings follow the active theme text color. */
+.section h1,
+.section h2 {
+    color: var(--text);
+}
+
+/* SECTION INTRODUCTION: Limits line length and separates the heading from following content. */
+.section-heading {
+    max-width: 720px;
+    margin-bottom: 28px;
+}
+
+/* THREE-COLUMN GRID: Displays three equal columns on larger screens. */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+/* TWO-COLUMN GRID: Displays two equal columns on larger screens. */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+/* PROMINENT METRIC: Enlarges and emphasizes a key numeric value. */
+.metric {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--blue);
+    margin: 0;
+}
+
+/* SECONDARY TEXT: Uses the theme muted color for less prominent information. */
+.muted {
+    color: var(--muted);
+}
+
+/* DASHBOARD METRIC GRID: Creates four equal metric columns. */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+/* METRIC CARD: Creates a bordered card with a colored top accent. */
+.metric-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--blue);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+/* DATA TABLE: Expands the table to full width and combines adjacent borders. */
+.telemetry-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+}
+
+/* TABLE CELLS: Adds spacing, separators, and left alignment to headers and data cells. */
+.telemetry-table th,
+.telemetry-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+/* TABLE HEADERS: Gives header cells a distinct theme-aware background. */
+.telemetry-table th {
+    background: var(--light-blue);
+}
+
+/* STATUS BADGE BASE: Creates a compact rounded label shared by all status levels. */
+.badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+/* NORMAL STATUS: Uses green styling for healthy events. */
+.badge.good {
+    color: #0f5d31;
+    background: #d8f5e3;
+}
+
+/* WARNING STATUS: Uses gold styling for events needing attention. */
+.badge.warn {
+    color: #7a4d00;
+    background: #fff1bf;
+}
+
+/* ALERT STATUS: Uses red styling for serious events. */
+.badge.alert {
+    color: #7c1d27;
+    background: #ffd9dd;
+}
+
+/* CONTROL LAYOUT: Arranges filter controls and allows them to wrap on small screens. */
+.control-row {
+    display: flex;
+    gap: 12px;
+    align-items: end;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+/* FORM LABELS: Displays labels as strong block-level text above their controls. */
+label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+/* FORM CONTROLS: Gives text fields, menus, and text areas a consistent accessible appearance. */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font: inherit;
+    background: var(--surface);
+    color: var(--text);
+}
+
+/* TEXT AREA: Establishes a useful starting height and permits vertical resizing only. */
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+/* FORM GROUP: Adds spacing between each label-and-control pair. */
+.form-group {
+    margin-bottom: 16px;
+}
+
+/* IMAGE GALLERY: Creates three equal gallery columns. */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+/* GALLERY FIGURE: Styles each image and caption as a bordered card. */
+.gallery figure {
+    margin: 0;
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+/* IMAGE CAPTION: Separates and visually distinguishes the explanatory caption. */
+.gallery figcaption {
+    margin-top: 8px;
+    color: var(--muted);
+    font-style: italic;
+}
+
+/* SITE FOOTER: Creates the dark, centered footer shared by every page. */
+.site-footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 28px 0;
+    margin-top: 40px;
+}
+
+/* SUCCESS NOTICE: Styles the confirmation displayed after a valid form submission. */
+.notice {
+    padding: 12px 14px;
+    border-left: 5px solid var(--green);
+    background: #e3f7ec;
+    color: #174a2f;
+    border-radius: 5px;
+}
+
+/* UTILITY CLASS: Completely removes an element until JavaScript reveals it. */
+.hidden {
+    display: none;
+}
+
+/* RESPONSIVE MEDIA QUERY: Applies the following layout changes when (max-width: 850px). */
+@media (max-width: 850px) {
+    /* RULE FOR .hero-grid,
+    .grid-3,
+    .grid-2,
+    .gallery: Applies the declarations below to the selected element(s). */
+.hero-grid,
+    .grid-3,
+    .grid-2,
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    /* DASHBOARD METRIC GRID: Creates four equal metric columns. */
+.dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* NAVIGATION LAYOUT: Uses Flexbox to position the logo and navigation controls. */
+.nav-wrap {
+        align-items: flex-start;
+        padding: 14px 0;
+        flex-direction: column;
+    }
+}
+
+/* RESPONSIVE MEDIA QUERY: Applies the following layout changes when (max-width: 520px). */
+@media (max-width: 520px) {
+    /* DASHBOARD METRIC GRID: Creates four equal metric columns. */
+.dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* NAVIGATION GROUP: Uses Flexbox and wrapping so links remain usable at narrower widths. */
+.site-nav {
+        gap: 10px;
+    }
+}
